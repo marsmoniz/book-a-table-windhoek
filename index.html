@@ -1,0 +1,1498 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>Book a Table Windhoek</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Archivo:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --bg: #ffffff;
+        --paper: #faf6f0;
+        --surface: #ffffff;
+        --ink: #211812;
+        --ink-soft: #5c4f43;
+        --line: #e7ddd1;
+        --accent: #b04e16;
+        --accent-ink: #ffffff;
+        --accent-soft: #fbeee2;
+        --wa: #1faa55;
+        --wa-dark: #157a3c;
+        --dark-band: #221610;
+        --dark-band-ink: #f5ead9;
+        --dark-band-soft: #cdbba6;
+        --error: #b3261e;
+        --shadow: 0 18px 40px rgba(46, 26, 8, 0.14);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #171008;
+          --paper: #1e150d;
+          --surface: #241a10;
+          --ink: #f4ecdd;
+          --ink-soft: #c4b198;
+          --line: #3d2d1d;
+          --accent: #e58a45;
+          --accent-ink: #241305;
+          --accent-soft: #33220f;
+          --dark-band: #100a05;
+          --shadow: 0 18px 40px rgba(0, 0, 0, 0.5);
+        }
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Archivo", system-ui, sans-serif;
+        font-size: 16px;
+        line-height: 1.55;
+        -webkit-font-smoothing: antialiased;
+      }
+      img { display: block; max-width: 100%; }
+      h1, h2, h3 { font-family: "Marcellus", Georgia, serif; font-weight: 400; margin: 0; }
+      button, input, select, textarea { font: inherit; color: inherit; }
+      button, select, input, textarea, a.btn { min-height: 44px; }
+
+      .wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+
+      /* ---------- Hero ---------- */
+      .hero {
+        position: relative;
+        color: #fff;
+        isolation: isolate;
+      }
+      .hero img.bg {
+        position: absolute; inset: 0;
+        width: 100%; height: 100%;
+        object-fit: cover;
+        z-index: -2;
+      }
+      .hero::after {
+        content: "";
+        position: absolute; inset: 0;
+        background: linear-gradient(180deg, rgba(16,8,2,0.42) 0%, rgba(16,8,2,0.18) 42%, rgba(16,8,2,0.78) 100%);
+        z-index: -1;
+      }
+      .hero-inner {
+        padding: 15vh 0 56px;
+        max-width: 720px;
+      }
+      .hero .place {
+        display: inline-block;
+        font-size: 13px; font-weight: 700;
+        letter-spacing: 0.22em; text-transform: uppercase;
+        border: 1px solid rgba(255,255,255,0.55);
+        padding: 7px 14px; border-radius: 999px;
+        margin-bottom: 22px;
+        background: rgba(20,10,2,0.25);
+      }
+      .hero h1 {
+        font-size: clamp(42px, 8.5vw, 76px);
+        line-height: 1.04;
+        text-shadow: 0 2px 24px rgba(0,0,0,0.35);
+      }
+      .hero p.lede {
+        font-size: clamp(17px, 2.6vw, 20px);
+        max-width: 34em;
+        margin: 18px 0 28px;
+        color: rgba(255,255,255,0.92);
+      }
+      .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+      .btn {
+        display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+        padding: 13px 26px;
+        border-radius: 999px;
+        font-weight: 700; font-size: 16px;
+        text-decoration: none;
+        border: 0; cursor: pointer;
+        transition: transform 0.15s ease, background 0.15s ease;
+      }
+      .btn:active { transform: scale(0.98); }
+      .btn-accent { background: var(--accent); color: var(--accent-ink); }
+      .btn-ghost { background: rgba(255,255,255,0.14); color: #fff; border: 1px solid rgba(255,255,255,0.6); }
+      .hero .free-note { margin-top: 16px; font-size: 14px; color: rgba(255,255,255,0.85); }
+
+      /* ---------- Steps ---------- */
+      .steps { background: var(--paper); border-bottom: 1px solid var(--line); }
+      .steps-grid {
+        display: grid; gap: 8px 36px;
+        grid-template-columns: 1fr;
+        padding: 34px 0 38px;
+      }
+      @media (min-width: 760px) { .steps-grid { grid-template-columns: repeat(3, 1fr); } }
+      .step { display: flex; gap: 16px; align-items: flex-start; padding: 10px 0; }
+      .step .num {
+        font-family: "Marcellus", Georgia, serif;
+        font-size: 30px; line-height: 1;
+        color: var(--accent);
+        border: 1.5px solid var(--accent);
+        border-radius: 50%;
+        width: 46px; height: 46px; flex: 0 0 46px;
+        display: flex; align-items: center; justify-content: center;
+      }
+      .step h3 { font-size: 19px; margin-bottom: 3px; }
+      .step p { margin: 0; color: var(--ink-soft); font-size: 15px; }
+
+      /* ---------- Restaurants ---------- */
+      .restaurants { padding: 56px 0 30px; }
+      .section-head { max-width: 640px; margin-bottom: 34px; }
+      .section-head h2 { font-size: clamp(30px, 5vw, 42px); line-height: 1.12; }
+      .section-head p { color: var(--ink-soft); margin: 10px 0 0; font-size: 17px; }
+
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 20px;
+        overflow: hidden;
+        box-shadow: var(--shadow);
+        margin-bottom: 34px;
+        display: grid;
+        grid-template-columns: 1fr;
+      }
+      @media (min-width: 880px) {
+        .card { grid-template-columns: 44% 56%; }
+        .card .photo { min-height: 100%; }
+      }
+      .card .photo { position: relative; }
+      .card .photo img { width: 100%; height: 100%; object-fit: cover; aspect-ratio: 16 / 10; }
+      @media (min-width: 880px) { .card .photo img { aspect-ratio: auto; position: absolute; inset: 0; } }
+      .card .photo .area-tag {
+        position: absolute; left: 14px; bottom: 14px;
+        background: rgba(18, 9, 2, 0.78); color: #fff;
+        font-size: 13px; font-weight: 600;
+        padding: 6px 12px; border-radius: 999px;
+        display: inline-flex; align-items: center; gap: 6px;
+      }
+      .card .body { padding: 26px 26px 28px; }
+      .card h3 { font-size: 29px; line-height: 1.15; }
+      .card .cuisine { color: var(--ink-soft); margin: 8px 0 0; font-size: 16px; }
+      .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+      .chip {
+        font-size: 13px; font-weight: 600;
+        background: var(--accent-soft); color: var(--accent);
+        padding: 5px 11px; border-radius: 999px;
+      }
+      .contact-line {
+        margin-top: 16px; padding-top: 14px;
+        border-top: 1px solid var(--line);
+        font-size: 14.5px; color: var(--ink-soft);
+        display: flex; flex-wrap: wrap; gap: 6px 18px;
+      }
+      .contact-line a { color: var(--accent); font-weight: 600; text-decoration: none; }
+      .contact-line a:hover { text-decoration: underline; }
+
+      /* ---------- Opening hours ---------- */
+      .hours { margin-top: 16px; }
+      .hours p { margin: 0; font-size: 14.5px; color: var(--ink-soft); }
+      .hours p + p { margin-top: 3px; }
+      .hours .festive-note { margin-top: 7px; font-weight: 600; color: var(--accent); }
+      .open-badge {
+        display: inline-flex; align-items: center; gap: 7px;
+        margin-top: 9px;
+        font-size: 13px; font-weight: 700;
+        padding: 4px 12px; border-radius: 999px;
+      }
+      .open-badge::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: currentColor; flex: 0 0 8px; }
+      .open-badge.is-open { background: #e2f3e7; color: #146c34; }
+      .open-badge.is-closed { background: #fbe9e6; color: #a02318; }
+      @media (prefers-color-scheme: dark) {
+        .open-badge.is-open { background: #12301d; color: #82d69c; }
+        .open-badge.is-closed { background: #3a1712; color: #f0937f; }
+      }
+
+      /* ---------- Booking form ---------- */
+      .book { margin-top: 20px; }
+      .book h4 {
+        margin: 0 0 12px;
+        font-size: 13px; font-weight: 700;
+        letter-spacing: 0.16em; text-transform: uppercase;
+        color: var(--ink-soft);
+      }
+      .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+      .grid .full { grid-column: 1 / -1; }
+      @media (max-width: 480px) { .grid { grid-template-columns: 1fr; } }
+      label.field { display: block; }
+      label.field span {
+        display: block; font-size: 13px; font-weight: 600;
+        margin-bottom: 5px; color: var(--ink-soft);
+      }
+      input, select, textarea {
+        width: 100%;
+        background: var(--bg);
+        border: 1.5px solid var(--line);
+        border-radius: 10px;
+        padding: 10px 12px;
+        min-height: 46px;
+      }
+      textarea { min-height: 46px; resize: vertical; }
+      input:focus, select:focus, textarea:focus {
+        outline: 2px solid var(--accent); outline-offset: 1px; border-color: var(--accent);
+      }
+      .btn-wa {
+        width: 100%; margin-top: 14px;
+        background: var(--wa); color: #fff;
+        font-size: 17px; padding: 14px 20px;
+      }
+      .btn-wa:hover { background: var(--wa-dark); }
+      .form-error {
+        display: none;
+        margin-top: 12px;
+        color: var(--error); font-weight: 600; font-size: 14.5px;
+      }
+      .form-note { margin-top: 10px; font-size: 13.5px; color: var(--ink-soft); }
+
+      /* ---------- For restaurants (discreet line) ---------- */
+      .for-restaurants {
+        border-top: 1px solid var(--line);
+        margin-top: 10px;
+      }
+      .for-restaurants .inner { padding: 28px 0 32px; text-align: center; }
+      .for-restaurants p { color: var(--ink-soft); font-size: 15.5px; margin: 0; }
+      .for-restaurants a { color: var(--accent); font-weight: 600; text-decoration: none; }
+      .for-restaurants a:hover { text-decoration: underline; }
+
+
+      /* ---------- Busy status ---------- */
+      .busy { margin-top: 14px; padding: 13px 15px; border: 1px solid var(--line); border-radius: 12px; background: var(--paper); }
+      .busy-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+      .busy-title { font-size: 12.5px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-soft); }
+      .busy-status { font-size: 14.5px; font-weight: 700; }
+      .busy-meter { display: flex; gap: 4px; margin-top: 9px; }
+      .busy-meter span { flex: 1; height: 6px; border-radius: 999px; background: var(--line); }
+      .busy-meter span.on { background: var(--accent); }
+      .busy-note { margin: 8px 0 0; font-size: 13.5px; color: var(--ink-soft); }
+      .busy-note a { color: var(--accent); font-weight: 600; text-decoration: none; }
+      .busy-note a:hover { text-decoration: underline; }
+      .busy-updated { margin: 5px 0 0; font-size: 12.5px; color: var(--ink-soft); }
+      .busy-right { display: inline-flex; align-items: center; gap: 8px; }
+      .live-badge {
+        display: inline-flex; align-items: center; gap: 6px;
+        background: #c0271b; color: #fff;
+        font-size: 11px; font-weight: 800; letter-spacing: 0.14em;
+        padding: 3px 9px; border-radius: 999px;
+      }
+      .live-badge[hidden] { display: none; }
+      .live-badge::before {
+        content: ""; width: 6px; height: 6px; border-radius: 50%;
+        background: #fff; flex: 0 0 6px;
+        animation: livePulse 1.6s ease-in-out infinite;
+      }
+      @keyframes livePulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
+      @media (prefers-reduced-motion: reduce) { .live-badge::before { animation: none; } }
+
+      /* ---------- Request a table button (on card) ---------- */
+      .btn-request {
+        width: 100%; margin-top: 12px;
+        background: var(--accent); color: var(--accent-ink);
+        font-size: 16.5px; padding: 14px 20px;
+      }
+      .btn-request:hover { filter: brightness(1.06); }
+
+      /* ---------- Booking view ---------- */
+      .book-overlay {
+        position: fixed; inset: 0; z-index: 70;
+        background: var(--bg); color: var(--ink);
+        display: none; overflow-y: auto;
+      }
+      .book-overlay.open { display: block; }
+      .book-sheet { max-width: 640px; margin: 0 auto; padding: 0 20px 52px; }
+      .book-topbar {
+        display: flex; align-items: flex-start; justify-content: space-between; gap: 16px;
+        padding: 20px 0 16px;
+      }
+      .book-title { font-family: "Marcellus", Georgia, serif; font-size: 28px; line-height: 1.15; }
+      .book-title small {
+        display: block; font-family: "Archivo", system-ui, sans-serif;
+        font-size: 12.5px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase;
+        color: var(--ink-soft); margin-top: 5px;
+      }
+      .book-close {
+        flex: 0 0 auto;
+        width: 46px; height: 46px; min-height: 46px;
+        border-radius: 50%;
+        border: 1px solid var(--line);
+        background: var(--surface); color: var(--ink);
+        font-size: 22px; line-height: 1; cursor: pointer;
+        display: flex; align-items: center; justify-content: center;
+      }
+      .book-photo { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 16px; }
+      body.book-locked { overflow: hidden; }
+
+      /* ---------- Walkthrough ---------- */
+      .btn-tour {
+        width: 100%; margin-top: 18px;
+        background: var(--ink); color: var(--bg);
+        font-size: 15.5px; padding: 12px 20px;
+      }
+      .btn-tour:hover { background: var(--accent); color: var(--accent-ink); }
+      .tour-overlay {
+        position: fixed; inset: 0; z-index: 60;
+        background: #0a0603;
+        color: #fff;
+        display: none;
+        flex-direction: column;
+      }
+      .tour-overlay.open { display: flex; }
+      .tour-topbar {
+        display: flex; align-items: center; justify-content: space-between; gap: 16px;
+        padding: 14px 18px;
+        background: linear-gradient(180deg, rgba(0,0,0,0.65), rgba(0,0,0,0));
+        position: relative; z-index: 3;
+      }
+      .tour-title { font-family: "Marcellus", Georgia, serif; font-size: 20px; line-height: 1.2; }
+      .tour-title small { display: block; font-family: "Archivo", system-ui, sans-serif; font-size: 12.5px; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(255,255,255,0.7); margin-top: 2px; }
+      .tour-close {
+        flex: 0 0 auto;
+        width: 46px; height: 46px; min-height: 46px;
+        border-radius: 50%;
+        border: 1px solid rgba(255,255,255,0.5);
+        background: rgba(0,0,0,0.35); color: #fff;
+        font-size: 22px; line-height: 1; cursor: pointer;
+        display: flex; align-items: center; justify-content: center;
+      }
+      .tour-stage {
+        position: relative; flex: 1 1 auto; overflow: hidden;
+        background: #000;
+      }
+      .tour-img {
+        position: absolute; inset: 0;
+        width: 100%; height: 100%;
+        object-fit: cover;
+        opacity: 0;
+        will-change: transform, opacity;
+      }
+      .tour-img.active { opacity: 1; }
+      .tour-video {
+        position: absolute; inset: 0;
+        width: 100%; height: 100%;
+        object-fit: cover;
+        background: #000;
+        display: none;
+      }
+      .tour-video.active { display: block; }
+      .tour-tapplay {
+        position: absolute; inset: 0; z-index: 4;
+        display: none;
+        align-items: center; justify-content: center; flex-direction: column; gap: 14px;
+        width: 100%; height: 100%;
+        background: rgba(0,0,0,0.28);
+        border: 0; color: #fff; cursor: pointer;
+        font: inherit; text-align: center; padding: 20px;
+      }
+      .tour-tapplay.show { display: flex; }
+      .tour-tapplay .play-disc {
+        width: 84px; height: 84px; border-radius: 50%;
+        background: rgba(255,255,255,0.94); color: #171008;
+        display: flex; align-items: center; justify-content: center;
+        box-shadow: 0 10px 34px rgba(0,0,0,0.45);
+      }
+      .tour-tapplay .tap-label { font-weight: 700; font-size: 17px; text-shadow: 0 1px 10px rgba(0,0,0,0.6); }
+      .tour-tapplay .tap-status { font-size: 14px; color: rgba(255,255,255,0.85); text-shadow: 0 1px 8px rgba(0,0,0,0.6); }
+      .tour-caption.hidden, .tour-dots.hidden { display: none !important; }
+      .tour-caption {
+        position: absolute; left: 0; right: 0; bottom: 0;
+        padding: 64px 22px 22px;
+        background: linear-gradient(0deg, rgba(0,0,0,0.78) 0%, rgba(0,0,0,0.35) 55%, rgba(0,0,0,0) 100%);
+        z-index: 2;
+        pointer-events: none;
+      }
+      .tour-caption .step-label {
+        font-size: 12.5px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase;
+        color: #f0a35e; margin: 0 0 6px;
+      }
+      .tour-caption p.view { font-family: "Marcellus", Georgia, serif; font-size: clamp(24px, 4.5vw, 36px); line-height: 1.15; margin: 0; max-width: 20em; }
+      .tour-caption p.detail { margin: 8px 0 0; font-size: 15.5px; color: rgba(255,255,255,0.85); max-width: 34em; }
+      .tour-controls {
+        display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
+        padding: 14px 18px calc(14px + env(safe-area-inset-bottom));
+        background: #0a0603;
+        position: relative; z-index: 3;
+      }
+      .tour-btn {
+        display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+        min-height: 46px; padding: 10px 20px;
+        border-radius: 999px;
+        border: 1px solid rgba(255,255,255,0.45);
+        background: rgba(255,255,255,0.08); color: #fff;
+        font-weight: 700; font-size: 15px; cursor: pointer;
+      }
+      .tour-btn.primary { background: #fff; color: #171008; border-color: #fff; }
+      .tour-dots { display: flex; gap: 8px; align-items: center; margin-left: auto; }
+      .tour-dot {
+        width: 34px; height: 5px; border-radius: 999px;
+        background: rgba(255,255,255,0.28); border: 0; padding: 0; min-height: 5px;
+        cursor: pointer; position: relative; overflow: hidden;
+      }
+      .tour-dot .fill { position: absolute; inset: 0; width: 0%; background: #f0a35e; }
+      .tour-dot.done .fill { width: 100%; }
+      body.tour-locked { overflow: hidden; }
+
+      footer {
+        padding: 30px 0 40px;
+        color: var(--ink-soft); font-size: 14px;
+        text-align: center;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        .btn { transition: none; }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Hero -->
+    <header class="hero">
+      <img class="bg" src="photo-01.jpg" alt="Evening terrace dining at Leo's at the Castle, Heinitzburg, overlooking Windhoek" />
+      <div class="wrap">
+        <div class="hero-inner">
+          <span class="place">Windhoek · Namibia</span>
+          <h1>Book a table in Windhoek</h1>
+          <p class="lede">Pick a restaurant, choose your day and time, and send your request to Book a Table on WhatsApp. We forward it to the restaurant and they confirm back — no phone tag, no hunting for numbers.</p>
+          <div class="hero-actions">
+            <a class="btn btn-accent" href="#restaurants">See the restaurants</a>
+            <a class="btn btn-ghost" href="#for-restaurants">For restaurants</a>
+          </div>
+          <p class="free-note">Free for diners. Always.</p>
+        </div>
+      </div>
+    </header>
+
+    <!-- How it works -->
+    <section class="steps" aria-label="How it works">
+      <div class="wrap">
+        <div class="steps-grid">
+          <div class="step">
+            <div class="num">1</div>
+            <div>
+              <h3>Pick your place</h3>
+              <p>Nine Windhoek restaurants, each with its real address and what it serves.</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="num">2</div>
+            <div>
+              <h3>Fill in the form</h3>
+              <p>Date, time, how many people, your name and number. Takes under a minute.</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="num">3</div>
+            <div>
+              <h3>We forward it on</h3>
+              <p>Your request comes to Book a Table on WhatsApp first, so every booking is counted. We forward it to the restaurant, and they confirm back to you.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Restaurants -->
+    <main class="restaurants" id="restaurants">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>The restaurants</h2>
+          <p>Every booking comes through Book a Table first — we forward your request to the restaurant so nothing gets missed.</p>
+        </div>
+
+        <!-- Joe's Beerhouse -->
+        <article class="card">
+          <div class="photo">
+            <img src="photo-02.jpg" alt="The entrance to Joe's Beerhouse in Windhoek, with palm trees, wooden barrels and yellow umbrellas" loading="lazy" />
+            <span class="area-tag">160 Nelson Mandela Avenue</span>
+          </div>
+          <div class="body">
+            <h3>Joe's Beerhouse</h3>
+            <p class="cuisine">Windhoek's famous beerhouse — game meat and Namibian favourites under the palms. Reservations are essential, especially for dinner.</p>
+            <div class="chips"><span class="chip">Game meat</span><span class="chip">Namibian favourites</span><span class="chip">Reservations essential</span></div>
+            <div class="contact-line">
+              <span>Phone: +264 61 232 457</span>
+              <span>WhatsApp: +264 81 123 2457</span>
+            </div>
+            <div class="hours" data-hours='{"all":[[660,1380]]}'>
+              <p>Open daily 11:00–23:00</p>
+              <span class="open-badge" hidden></span>
+            </div>
+                        <div class="busy" data-busy>
+              <div class="busy-head">
+                <span class="busy-title">Busy right now</span>
+                <span class="busy-status">Checking…</span>
+              </div>
+              <div class="busy-meter" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+              <p class="busy-note">Typical level for this hour, refreshed every 20 minutes. <a href="https://www.google.com/maps/search/?api=1&query=Joe%27s%20Beerhouse%2C%20160%20Nelson%20Mandela%20Avenue%2C%20Windhoek" target="_blank" rel="noopener">See the live reading on Google Maps</a></p>
+              <p class="busy-updated" hidden></p>
+            </div>
+            <button type="button" class="btn btn-tour" data-tour="joes" aria-haspopup="dialog">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
+              Take the walkthrough
+            </button>
+            <button type="button" class="btn btn-request" data-book data-name="Joe's Beerhouse" data-photo="photo-02.jpg" data-note="Birthday, quiet corner, high chair…">Request a table</button>
+          </div>
+        </article>
+
+        <!-- Alta Restaurant -->
+        <article class="card">
+          <div class="photo">
+            <img src="photo-03.jpg" alt="The wine cellar dining room at Alta Restaurant in Windhoek" loading="lazy" />
+            <span class="area-tag">3 Garten Street</span>
+          </div>
+          <div class="body">
+            <h3>Alta Restaurant</h3>
+            <p class="cuisine">Portuguese and Brazilian cooking in the middle of town — sushi, generous buffets and tableside rodizio carved at your table.</p>
+            <div class="chips"><span class="chip">Portuguese &amp; Brazilian</span><span class="chip">Sushi</span><span class="chip">Buffets</span><span class="chip">Rodizio</span></div>
+            <div class="contact-line">
+              <span>WhatsApp: +264 81 950 0791</span>
+              <span>Email: reservations@altawindhoek.com.na</span>
+            </div>
+            <div class="hours" data-hours='{"all":[[540,1410]]}'>
+              <p>Open daily 09:00–23:30</p>
+              <span class="open-badge" hidden></span>
+            </div>
+                        <div class="busy" data-busy>
+              <div class="busy-head">
+                <span class="busy-title">Busy right now</span>
+                <span class="busy-status">Checking…</span>
+              </div>
+              <div class="busy-meter" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+              <p class="busy-note">Typical level for this hour, refreshed every 20 minutes. <a href="https://www.google.com/maps/search/?api=1&query=Alta%20Restaurant%2C%203%20Garten%20Street%2C%20Windhoek" target="_blank" rel="noopener">See the live reading on Google Maps</a></p>
+              <p class="busy-updated" hidden></p>
+            </div>
+            <button type="button" class="btn btn-tour" data-tour="alta" aria-haspopup="dialog">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
+              Take the walkthrough
+            </button>
+            <button type="button" class="btn btn-request" data-book data-name="Alta Restaurant" data-photo="photo-03.jpg" data-note="Sunset deck, wine cellar, fireplace room…">Request a table</button>
+          </div>
+        </article>
+
+        <!-- Birdcage at Droombos -->
+        <article class="card">
+          <div class="photo">
+            <img src="photo-04.jpg" alt="Inside the Birdcage Restaurant at Droombos, with wooden tables and glass walls opening onto the garden" loading="lazy" />
+            <span class="area-tag">Farm Klein Windhoek</span>
+          </div>
+          <div class="body">
+            <h3>Birdcage Restaurant at Droombos</h3>
+            <p class="cuisine">Farm-to-table cooking in a garden setting on the Droombos estate — breakfast, lunch and dinner surrounded by green.</p>
+            <div class="chips"><span class="chip">Farm-to-table</span><span class="chip">Garden setting</span><span class="chip">Breakfast · Lunch · Dinner</span></div>
+            <div class="contact-line">
+              <span>WhatsApp: +264 81 872 2613</span>
+              <span>Email: reception@droombos.com.na</span>
+            </div>
+            <div class="hours" data-hours='{"all":[[450,660],[720,900],[960,1440]]}' data-closed-from="2026-12-22" data-closed-to="2027-01-07">
+              <p>Open daily — Breakfast 07:30–11:00 · Lunch 12:00–15:00 · Dinner 16:00–closing</p>
+              <p class="festive-note">Closed 22 Dec 2026 – 7 Jan 2027 for the festive season.</p>
+              <span class="open-badge" hidden></span>
+            </div>
+                        <div class="busy" data-busy>
+              <div class="busy-head">
+                <span class="busy-title">Busy right now</span>
+                <span class="busy-status">Checking…</span>
+              </div>
+              <div class="busy-meter" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+              <p class="busy-note">Typical level for this hour, refreshed every 20 minutes. <a href="https://www.google.com/maps/search/?api=1&query=Birdcage%20Restaurant%20at%20Droombos%2C%20Windhoek" target="_blank" rel="noopener">See the live reading on Google Maps</a></p>
+              <p class="busy-updated" hidden></p>
+            </div>
+            <button type="button" class="btn btn-tour" data-tour="birdcage" aria-haspopup="dialog">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
+              Take the walkthrough
+            </button>
+            <button type="button" class="btn btn-request" data-book data-name="Birdcage Restaurant at Droombos" data-photo="photo-04.jpg" data-note="Table in the garden, near the windows…">Request a table</button>
+          </div>
+        </article>
+
+        <!-- Roof of Africa -->
+        <article class="card">
+          <div class="photo">
+            <img src="photo-01.webp" alt="Inside the Roof of Africa Restaurant in Windhoek, under its high timber roof" loading="lazy" />
+            <span class="area-tag">124–126 Nelson Mandela Avenue</span>
+          </div>
+          <div class="body">
+            <h3>Roof of Africa Restaurant</h3>
+            <p class="cuisine">Dinner under one of the biggest timber roofs in the country, at the Roof of Africa hotel on Nelson Mandela Avenue.</p>
+            <div class="chips"><span class="chip">Hotel restaurant</span><span class="chip">Nelson Mandela Avenue</span></div>
+            <div class="contact-line">
+              <span>Phone: +264 61 254 708</span>
+              <span>WhatsApp: +264 81 124 4930</span>
+            </div>
+            <div class="hours" data-hours='{"all":[[600,1320]]}'>
+              <p>Open daily 10:00–22:00</p>
+              <span class="open-badge" hidden></span>
+            </div>
+                        <div class="busy" data-busy>
+              <div class="busy-head">
+                <span class="busy-title">Busy right now</span>
+                <span class="busy-status">Checking…</span>
+              </div>
+              <div class="busy-meter" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+              <p class="busy-note">Typical level for this hour, refreshed every 20 minutes. <a href="https://www.google.com/maps/search/?api=1&query=Roof%20of%20Africa%20Restaurant%2C%20124%20Nelson%20Mandela%20Avenue%2C%20Windhoek" target="_blank" rel="noopener">See the live reading on Google Maps</a></p>
+              <p class="busy-updated" hidden></p>
+            </div>
+            <button type="button" class="btn btn-tour" data-tour="roof" aria-haspopup="dialog">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
+              Take the walkthrough
+            </button>
+            <button type="button" class="btn btn-request" data-book data-name="Roof of Africa Restaurant" data-photo="photo-01.webp" data-note="Occasion, seating preference…">Request a table</button>
+          </div>
+        </article>
+
+        <!-- Leo's at the Castle -->
+        <article class="card">
+          <div class="photo">
+            <img src="photo-05.jpg" alt="The dining room at Leo's at the Castle, Heinitzburg, set with white tablecloths and chandeliers" loading="lazy" />
+            <span class="area-tag">22 Heinitzburg Street</span>
+          </div>
+          <div class="body">
+            <h3>Leo's at the Castle</h3>
+            <p class="cuisine">Gourmet dining at the Heinitzburg castle, with views over the whole of Windhoek — the city's special-occasion table.</p>
+            <div class="chips"><span class="chip">Gourmet</span><span class="chip">Views over Windhoek</span><span class="chip">Special occasions</span></div>
+            <div class="contact-line">
+              <span>Phone: +264 61 249 597</span>
+            </div>
+            <div class="hours" data-hours='{"all":[[720,1320]]}'>
+              <p>Dinner 18:30–22:00 daily</p>
+              <p>Garden Terrace lunch from noon</p>
+              <span class="open-badge" hidden></span>
+            </div>
+                        <div class="busy" data-busy>
+              <div class="busy-head">
+                <span class="busy-title">Busy right now</span>
+                <span class="busy-status">Checking…</span>
+              </div>
+              <div class="busy-meter" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+              <p class="busy-note">Typical level for this hour, refreshed every 20 minutes. <a href="https://www.google.com/maps/search/?api=1&query=Leo%27s%20at%20the%20Castle%2C%2022%20Heinitzburg%20Street%2C%20Windhoek" target="_blank" rel="noopener">See the live reading on Google Maps</a></p>
+              <p class="busy-updated" hidden></p>
+            </div>
+            <button type="button" class="btn btn-tour" data-tour="leos" aria-haspopup="dialog">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
+              Take the walkthrough
+            </button>
+            <button type="button" class="btn btn-request" data-book data-name="Leo's at the Castle" data-photo="photo-05.jpg" data-note="Window table, anniversary, terrace…">Request a table</button>
+          </div>
+        </article>
+
+        <!-- Earth & Salt -->
+        <article class="card">
+          <div class="photo">
+            <img src="photo-06.jpg" alt="The dining room at Earth & Salt in Windhoek, with banquette seating, framed prints and tables opening onto the terrace" loading="lazy" />
+            <span class="area-tag">164 Sam Nujoma Drive</span>
+          </div>
+          <div class="body">
+            <h3>Earth &amp; Salt</h3>
+            <p class="cuisine">The restaurant at the Gracious Whisp Boutique Hotel in the Windhoek CBD — a calm, light-filled dining room open all day by reservation, with the Ember Bar alongside.</p>
+            <div class="chips"><span class="chip">Boutique hotel</span><span class="chip">Windhoek CBD</span><span class="chip">Ember Bar</span></div>
+            <div class="hours" data-hours='{"all":[[420,600],[720,840],[1080,1320]]}'>
+              <p>Breakfast 07:00–10:00 · Lunch 12:00–14:00 · Dinner 18:00–22:00</p>
+              <p>Ember Bar 11:00–22:00</p>
+              <span class="open-badge" hidden></span>
+            </div>
+                        <div class="busy" data-busy>
+              <div class="busy-head">
+                <span class="busy-title">Busy right now</span>
+                <span class="busy-status">Checking…</span>
+              </div>
+              <div class="busy-meter" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+              <p class="busy-note">Typical level for this hour, refreshed every 20 minutes. <a href="https://www.google.com/maps/search/?api=1&query=Earth%20%26%20Salt%2C%20164%20Sam%20Nujoma%20Drive%2C%20Windhoek" target="_blank" rel="noopener">See the live reading on Google Maps</a></p>
+              <p class="busy-updated" hidden></p>
+            </div>
+            <button type="button" class="btn btn-tour" data-tour="earthsalt" aria-haspopup="dialog">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
+              Take the walkthrough
+            </button>
+            <button type="button" class="btn btn-request" data-book data-name="Earth & Salt" data-photo="photo-06.jpg" data-note="Banquette, terrace, quiet corner…">Request a table</button>
+          </div>
+        </article>
+
+        <!-- Xwama Traditional Restaurant -->
+        <article class="card">
+          <div class="photo">
+            <img src="photo-07.jpg" alt="Inside Xwama Traditional Restaurant in Katutura, a large thatched hall with carved wooden chairs and woven basket decorations" loading="lazy" />
+            <span class="area-tag">Independence Ave &amp; Omongo St, Katutura</span>
+          </div>
+          <div class="body">
+            <h3>Xwama Traditional Restaurant</h3>
+            <p class="cuisine">Traditional Namibian cooking in a big thatched hall in Katutura — carved wooden chairs, woven baskets on the walls and room for the whole family.</p>
+            <div class="chips"><span class="chip">Traditional Namibian</span><span class="chip">Katutura</span><span class="chip">Thatched hall</span></div>
+            <div class="hours" data-hours='{"byDay":{"0":[[510,1290]],"1":[[510,1230]],"2":[[510,1230]],"3":[[510,1230]],"4":[[510,1230]],"5":[[510,1290]],"6":[[510,1290]]}}'>
+              <p>Monday–Thursday 08:30–20:30</p>
+              <p>Friday–Sunday 08:30–21:30</p>
+              <span class="open-badge" hidden></span>
+            </div>
+                        <div class="busy" data-busy>
+              <div class="busy-head">
+                <span class="busy-title">Busy right now</span>
+                <span class="busy-status">Checking…</span>
+              </div>
+              <div class="busy-meter" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+              <p class="busy-note">Typical level for this hour, refreshed every 20 minutes. <a href="https://www.google.com/maps/search/?api=1&query=Xwama%20Traditional%20Restaurant%2C%20Independence%20Avenue%2C%20Katutura%2C%20Windhoek" target="_blank" rel="noopener">See the live reading on Google Maps</a></p>
+              <p class="busy-updated" hidden></p>
+            </div>
+            <button type="button" class="btn btn-tour" data-tour="xwama" aria-haspopup="dialog">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
+              Take the walkthrough
+            </button>
+            <button type="button" class="btn btn-request" data-book data-name="Xwama Traditional Restaurant" data-photo="photo-07.jpg" data-note="Big group, celebration, traditional platter…">Request a table</button>
+          </div>
+        </article>
+
+        <!-- The Stellenbosch Wine Bar and Bistro -->
+        <article class="card">
+          <div class="photo">
+            <img src="photo-08.jpg" alt="The dining room at The Stellenbosch Wine Bar and Bistro in Windhoek, with white-clothed tables set in front of a wall of wine bottles" loading="lazy" />
+            <span class="area-tag">78 Sam Nujoma Drive, Bougain Villas</span>
+          </div>
+          <div class="body">
+            <h3>The Stellenbosch Wine Bar and Bistro</h3>
+            <p class="cuisine">A wine bar and bistro at Bougain Villas on Sam Nujoma Drive — tables set in front of a wall of wine bottles, made for slow lunches and long evenings.</p>
+            <div class="chips"><span class="chip">Wine bar</span><span class="chip">Bistro</span><span class="chip">Bougain Villas</span></div>
+            <div class="hours" data-hours='{"byDay":{"0":[[720,1320]],"1":[[720,1320]],"2":[[720,1320]],"3":[[720,1320]],"4":[[720,900],[1080,1320]],"5":[[720,1320]],"6":[[720,1320]]}}'>
+              <p>Open 12:00–22:00</p>
+              <p>Thursday 12:00–15:00 and 18:00–22:00</p>
+              <span class="open-badge" hidden></span>
+            </div>
+                        <div class="busy" data-busy>
+              <div class="busy-head">
+                <span class="busy-title">Busy right now</span>
+                <span class="busy-status">Checking…</span>
+              </div>
+              <div class="busy-meter" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+              <p class="busy-note">Typical level for this hour, refreshed every 20 minutes. <a href="https://www.google.com/maps/search/?api=1&query=The%20Stellenbosch%20Wine%20Bar%20and%20Bistro%2C%2078%20Sam%20Nujoma%20Drive%2C%20Windhoek" target="_blank" rel="noopener">See the live reading on Google Maps</a></p>
+              <p class="busy-updated" hidden></p>
+            </div>
+            <button type="button" class="btn btn-tour" data-tour="stellenbosch" aria-haspopup="dialog">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
+              Take the walkthrough
+            </button>
+            <button type="button" class="btn btn-request" data-book data-name="The Stellenbosch Wine Bar and Bistro" data-photo="photo-08.jpg" data-note="Wine tasting, quiet table, celebration…">Request a table</button>
+          </div>
+        </article>
+
+        <!-- Olivia's Kitchen -->
+        <article class="card">
+          <div class="photo">
+            <img src="photo-09.jpg" alt="The dining room at Olivia's Kitchen in Klein Windhoek, with wooden tables, patterned tiles, hanging plants and doors opening onto the garden" loading="lazy" />
+            <span class="area-tag">13 Jan Jonker Street, Klein Windhoek</span>
+          </div>
+          <div class="body">
+            <h3>Olivia's Kitchen</h3>
+            <p class="cuisine">A bright, plant-filled dining room at the Am Weinberg Estate in Klein Windhoek — wooden tables, patterned tiles and wide doors opening onto the garden.</p>
+            <div class="chips"><span class="chip">Am Weinberg Estate</span><span class="chip">Klein Windhoek</span><span class="chip">Garden setting</span></div>
+            <div class="hours" data-hours='{"byDay":{"0":[[420,900]],"1":[[420,1320]],"2":[[420,1320]],"3":[[420,1320]],"4":[[420,1320]],"5":[[420,1320]],"6":[[420,1320]]}}'>
+              <p>Monday–Saturday 07:00–22:00</p>
+              <p>Sunday 07:00–15:00</p>
+              <span class="open-badge" hidden></span>
+            </div>
+                        <div class="busy" data-busy>
+              <div class="busy-head">
+                <span class="busy-title">Busy right now</span>
+                <span class="busy-status">Checking…</span>
+              </div>
+              <div class="busy-meter" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+              <p class="busy-note">Typical level for this hour, refreshed every 20 minutes. <a href="https://www.google.com/maps/search/?api=1&query=Olivia%27s%20Kitchen%2C%2013%20Jan%20Jonker%20Street%2C%20Klein%20Windhoek" target="_blank" rel="noopener">See the live reading on Google Maps</a></p>
+              <p class="busy-updated" hidden></p>
+            </div>
+            <button type="button" class="btn btn-tour" data-tour="olivias" aria-haspopup="dialog">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
+              Take the walkthrough
+            </button>
+            <button type="button" class="btn btn-request" data-book data-name="Olivia's Kitchen" data-photo="photo-09.jpg" data-note="Table by the garden doors, breakfast booking…">Request a table</button>
+          </div>
+        </article>
+      </div>
+    </main>
+
+    <!-- For restaurants -->
+    <section class="for-restaurants" id="for-restaurants">
+      <div class="wrap">
+        <div class="inner">
+          <p>Run a restaurant in Windhoek? <a href="https://wa.me/447513752116?text=Hello%20Book%20a%20Table%2C%20I%20run%20a%20restaurant%20in%20Windhoek%20and%20I%27d%20like%20to%20ask%20about%20listing." target="_blank" rel="noopener">Message Book a Table on WhatsApp</a> to ask about listing.</p>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div class="wrap">
+        Book a Table Windhoek · Restaurant details verified 4 December 2026 · Bookings come through Book a Table and are forwarded to each restaurant for confirmation.
+      </div>
+    </footer>
+
+    <!-- Booking view -->
+    <div class="book-overlay" id="bookOverlay" role="dialog" aria-modal="true" aria-labelledby="bookTitle" aria-hidden="true">
+      <div class="book-sheet">
+        <div class="book-topbar">
+          <div class="book-title" id="bookTitle">Request a table<small>Through Book a Table — we forward it on</small></div>
+          <button type="button" class="book-close" id="bookClose" aria-label="Back to the restaurants">&times;</button>
+        </div>
+        <img class="book-photo" id="bookPhoto" src="photo-02.jpg" alt="" />
+        <form class="book" id="bookForm" data-name="" data-wa="447513752116" novalidate>
+          <h4>Your booking details</h4>
+          <div class="grid">
+            <label class="field"><span>Date</span><input type="date" name="date" required /></label>
+            <label class="field"><span>Time</span><input type="time" name="time" required /></label>
+            <label class="field"><span>People</span>
+              <select name="guests" required>
+                <option value="">How many?</option>
+                <option>1</option><option>2</option><option>3</option><option>4</option>
+                <option>5</option><option>6</option><option>7</option><option>8</option>
+                <option>9</option><option value="10+">10 or more</option>
+              </select>
+            </label>
+            <label class="field"><span>Your phone</span><input type="tel" name="phone" autocomplete="tel" placeholder="e.g. 081 000 0000" required /></label>
+            <label class="field full"><span>Your name</span><input type="text" name="guestname" autocomplete="name" placeholder="Full name" required /></label>
+            <label class="field full"><span>Anything they should know? (optional)</span><textarea name="note" rows="2" placeholder="Birthday, quiet corner, high chair…"></textarea></label>
+          </div>
+          <p class="form-error" role="alert"></p>
+          <button type="submit" class="btn btn-wa">Request on WhatsApp</button>
+          <p class="form-note">Opens WhatsApp to Book a Table with your booking filled in — just press send and we will forward it to the restaurant.</p>
+        </form>
+      </div>
+    </div>
+
+    <!-- Walkthrough overlay -->
+    <div class="tour-overlay" id="tourOverlay" role="dialog" aria-modal="true" aria-labelledby="tourTitle" aria-hidden="true">
+      <div class="tour-topbar">
+        <div class="tour-title" id="tourTitle">Walkthrough<small>Look around before you book</small></div>
+        <button type="button" class="tour-close" id="tourClose" aria-label="Close walkthrough">&times;</button>
+      </div>
+      <div class="tour-stage" id="tourStage">
+        <img class="tour-img" id="tourImgA" alt="" />
+        <img class="tour-img" id="tourImgB" alt="" />
+        <video class="tour-video" id="tourVideo" playsinline muted loop preload="auto" poster="photo-10.jpg" aria-label="Video walkthrough of Joe's Beerhouse"></video>
+        <button type="button" class="tour-tapplay" id="tourTapPlay" aria-label="Play the walkthrough video">
+          <span class="play-disc"><svg width="34" height="34" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></span>
+          <span class="tap-label">Play the walkthrough</span>
+          <span class="tap-status" id="tourTapStatus">Loading the walkthrough…</span>
+        </button>
+        <div class="tour-caption" id="tourCaption">
+          <p class="step-label" id="tourStepLabel">View 1 of 3</p>
+          <p class="view" id="tourView"></p>
+          <p class="detail" id="tourDetail"></p>
+        </div>
+      </div>
+      <div class="tour-controls">
+        <button type="button" class="tour-btn" id="tourPrev">Back</button>
+        <button type="button" class="tour-btn primary" id="tourPlayPause" aria-pressed="true">Pause</button>
+        <button type="button" class="tour-btn" id="tourNext">Next view</button>
+        <div class="tour-dots" id="tourDots" aria-label="Walkthrough progress"></div>
+      </div>
+    </div>
+
+    <script>
+      (function () {
+        // Dates start from today.
+        var today = new Date();
+        var iso = today.getFullYear() + "-" +
+          String(today.getMonth() + 1).padStart(2, "0") + "-" +
+          String(today.getDate()).padStart(2, "0");
+        var dateInputs = document.querySelectorAll('input[name="date"]');
+        for (var i = 0; i < dateInputs.length; i++) dateInputs[i].min = iso;
+
+        function prettyDate(value) {
+          var parts = value.split("-");
+          var d = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
+          return d.toLocaleDateString("en-GB", {
+            weekday: "long", day: "numeric", month: "long", year: "numeric"
+          });
+        }
+        function prettyTime(value) {
+          var p = value.split(":");
+          var d = new Date();
+          d.setHours(Number(p[0]), Number(p[1]), 0, 0);
+          return d.toLocaleTimeString("en-GB", { hour: "numeric", minute: "2-digit" });
+        }
+
+        /* ---------- Booking form: sends to Book a Table on WhatsApp ---------- */
+        var bookForm = document.getElementById("bookForm");
+        if (bookForm) {
+          bookForm.addEventListener("submit", function (ev) {
+            ev.preventDefault();
+            var err = bookForm.querySelector(".form-error");
+            var data = new FormData(bookForm);
+            var date = (data.get("date") || "").toString().trim();
+            var time = (data.get("time") || "").toString().trim();
+            var guests = (data.get("guests") || "").toString().trim();
+            var guestName = (data.get("guestname") || "").toString().trim();
+            var phone = (data.get("phone") || "").toString().trim();
+            var note = (data.get("note") || "").toString().trim();
+
+            var missing = [];
+            if (!date) missing.push("a date");
+            if (!time) missing.push("a time");
+            if (!guests) missing.push("how many people");
+            if (!guestName) missing.push("your name");
+            if (!phone) missing.push("your phone number");
+            if (missing.length) {
+              err.textContent = "Please add " + missing.join(", ") + " so we can forward your request and the restaurant can hold your table.";
+              err.style.display = "block";
+              return;
+            }
+            err.style.display = "none";
+
+            var lines = [
+              "Hello Book a Table, I would like to book a table please.",
+              "",
+              "Restaurant: " + bookForm.getAttribute("data-name"),
+              "Name: " + guestName,
+              "Date: " + prettyDate(date),
+              "Time: " + prettyTime(time),
+              "People: " + guests,
+              "My phone: " + phone
+            ];
+            if (note) lines.push("Note: " + note);
+            lines.push("", "Please forward this to the restaurant. Booked via Book a Table Windhoek");
+
+            var url = "https://wa.me/447513752116" +
+              "?text=" + encodeURIComponent(lines.join("\n"));
+            window.open(url, "_blank", "noopener");
+          });
+        }
+
+        /* ---------- Booking view: open / close ---------- */
+        var bookOverlay = document.getElementById("bookOverlay");
+        var bookTitle = document.getElementById("bookTitle");
+        var bookPhoto = document.getElementById("bookPhoto");
+        var bookClose = document.getElementById("bookClose");
+        var lastBookTrigger = null;
+        function openBook(btn) {
+          lastBookTrigger = btn;
+          var name = btn.getAttribute("data-name");
+          bookForm.setAttribute("data-name", name);
+          bookTitle.childNodes[0].textContent = name;
+          bookPhoto.src = btn.getAttribute("data-photo");
+          bookPhoto.alt = "Inside " + name;
+          var noteField = bookForm.querySelector('textarea[name="note"]');
+          var notePh = btn.getAttribute("data-note");
+          if (noteField && notePh) noteField.placeholder = notePh;
+          var err = bookForm.querySelector(".form-error");
+          if (err) err.style.display = "none";
+          bookOverlay.classList.add("open");
+          bookOverlay.setAttribute("aria-hidden", "false");
+          document.body.classList.add("book-locked");
+          bookClose.focus();
+        }
+        function closeBook() {
+          bookOverlay.classList.remove("open");
+          bookOverlay.setAttribute("aria-hidden", "true");
+          document.body.classList.remove("book-locked");
+          if (lastBookTrigger) lastBookTrigger.focus();
+        }
+        document.querySelectorAll("[data-book]").forEach(function (btn) {
+          btn.addEventListener("click", function () { openBook(btn); });
+        });
+        if (bookClose) bookClose.addEventListener("click", closeBook);
+        if (bookOverlay) bookOverlay.addEventListener("click", function (ev) { if (ev.target === bookOverlay) closeBook(); });
+        document.addEventListener("keydown", function (ev) {
+          if (ev.key === "Escape" && bookOverlay && bookOverlay.classList.contains("open")) closeBook();
+        });
+
+        /* ---------- Opening hours: Open now / Closed, in Windhoek time ---------- */
+        function windhoekNow() {
+          var fmt = new Intl.DateTimeFormat("en-GB", {
+            timeZone: "Africa/Windhoek",
+            weekday: "short", year: "numeric", month: "2-digit", day: "2-digit",
+            hour: "2-digit", minute: "2-digit", hour12: false
+          });
+          var parts = {};
+          fmt.formatToParts(new Date()).forEach(function (p) { parts[p.type] = p.value; });
+          var dayMap = { Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 };
+          return {
+            day: dayMap[parts.weekday],
+            minutes: (Number(parts.hour) % 24) * 60 + Number(parts.minute),
+            date: parts.year + "-" + parts.month + "-" + parts.day
+          };
+        }
+        function refreshOpenStates() {
+          var now = windhoekNow();
+          document.querySelectorAll(".hours[data-hours]").forEach(function (el) {
+            var badge = el.querySelector(".open-badge");
+            if (!badge) return;
+            var open = false;
+            var closedFrom = el.getAttribute("data-closed-from");
+            var closedTo = el.getAttribute("data-closed-to");
+            var seasonClosed = closedFrom && closedTo && now.date >= closedFrom && now.date <= closedTo;
+            if (!seasonClosed) {
+              var spec = null;
+              try { spec = JSON.parse(el.getAttribute("data-hours")); } catch (e) { spec = null; }
+              if (spec) {
+                var ranges = spec.all || (spec.byDay && spec.byDay[String(now.day)]) || [];
+                for (var i = 0; i < ranges.length; i++) {
+                  if (now.minutes >= ranges[i][0] && now.minutes < ranges[i][1]) { open = true; break; }
+                }
+              }
+            }
+            badge.textContent = open ? "Open now" : "Closed";
+            badge.classList.toggle("is-open", open);
+            badge.classList.toggle("is-closed", !open);
+            badge.hidden = false;
+          });
+        }
+        refreshOpenStates();
+        setInterval(refreshOpenStates, 60000);
+
+        /* ---------- Busy status: live readings from busy.json, typical level as the fallback ---------- */
+        var BUSY_URL = "https://marsmoniz.github.io/book-a-table-windhoek/busy.json";
+        var BUSY_STALE_MS = 40 * 60 * 1000;
+        var busyData = null;
+
+        // The typical level for this hour — exactly what the cards showed before
+        // live data was wired in. Used whenever no fresh live reading exists.
+        function typicalBusy(card, now) {
+          var hoursEl = card.querySelector(".hours[data-hours]");
+          var open = false;
+          if (hoursEl) {
+            var closedFrom = hoursEl.getAttribute("data-closed-from");
+            var closedTo = hoursEl.getAttribute("data-closed-to");
+            var seasonClosed = closedFrom && closedTo && now.date >= closedFrom && now.date <= closedTo;
+            if (!seasonClosed) {
+              var spec = null;
+              try { spec = JSON.parse(hoursEl.getAttribute("data-hours")); } catch (e) { spec = null; }
+              if (spec) {
+                var ranges = spec.all || (spec.byDay && spec.byDay[String(now.day)]) || [];
+                for (var i = 0; i < ranges.length; i++) {
+                  if (now.minutes >= ranges[i][0] && now.minutes < ranges[i][1]) { open = true; break; }
+                }
+              }
+            }
+          }
+          var level = 0, text = "Closed now";
+          if (open) {
+            var m = now.minutes;
+            var weekend = (now.day === 5 || now.day === 6);
+            if ((m >= 720 && m < 840) || (m >= 1080 && m < 1260)) {
+              level = weekend ? 5 : 4;
+              text = weekend ? "Very busy" : "Busy";
+            } else if ((m >= 660 && m < 720) || (m >= 840 && m < 900) ||
+                       (m >= 1020 && m < 1080) || (m >= 1260 && m < 1320)) {
+              level = 3; text = "Moderate";
+            } else {
+              level = 2; text = "Fairly quiet";
+            }
+          }
+          return { level: level, text: text };
+        }
+
+        function liveBadgeFor(box) {
+          var badge = box.querySelector(".live-badge");
+          if (badge) return badge;
+          var head = box.querySelector(".busy-head");
+          var statusEl = box.querySelector(".busy-status");
+          if (!head || !statusEl) return null;
+          var wrap = document.createElement("span");
+          wrap.className = "busy-right";
+          badge = document.createElement("span");
+          badge.className = "live-badge";
+          badge.textContent = "LIVE";
+          badge.hidden = true;
+          head.insertBefore(wrap, statusEl);
+          wrap.appendChild(badge);
+          wrap.appendChild(statusEl);
+          return badge;
+        }
+
+        function renderBusy() {
+          var now = windhoekNow();
+          var timeStr = new Intl.DateTimeFormat("en-GB", {
+            timeZone: "Africa/Windhoek", hour: "numeric", minute: "2-digit"
+          }).format(new Date());
+          // Live readings only count while the file is fresh (under 40 minutes old).
+          var fresh = false, checkedStr = null;
+          if (busyData && busyData.updated_at) {
+            var stamp = Date.parse(busyData.updated_at);
+            if (!isNaN(stamp) && Date.now() - stamp <= BUSY_STALE_MS) {
+              fresh = true;
+              var hm = /T(\d{2}):(\d{2})/.exec(String(busyData.updated_at));
+              if (hm) checkedStr = hm[1] + ":" + hm[2];
+            }
+          }
+          document.querySelectorAll("[data-busy]").forEach(function (box) {
+            var card = box.closest(".card");
+            if (!card) return;
+            var statusEl = box.querySelector(".busy-status");
+            var segs = box.querySelectorAll(".busy-meter span");
+            var updated = box.querySelector(".busy-updated");
+            var note = box.querySelector(".busy-note");
+            var badge = liveBadgeFor(box);
+            var nameEl = card.querySelector("h3");
+            var entry = null;
+            if (fresh && nameEl && busyData.restaurants) {
+              entry = busyData.restaurants[nameEl.textContent.trim()] || null;
+            }
+            var isLive = !!(entry && entry.live_available === true && typeof entry.live === "number");
+            if (isLive) {
+              var pct = Math.max(0, Math.min(100, Math.round(entry.live)));
+              var label = (typeof entry.label === "string" && entry.label) ? entry.label : null;
+              statusEl.textContent = label ? label + " · " + pct + "%" : pct + "% busy";
+              var lvl = Math.min(5, Math.max(pct > 0 ? 1 : 0, Math.round(pct / 20)));
+              box.setAttribute("data-level", String(lvl));
+              segs.forEach(function (seg, i) { seg.classList.toggle("on", i < lvl); });
+              if (badge) badge.hidden = false;
+              if (note && note.childNodes[0]) note.childNodes[0].textContent = "Live from Google Maps. ";
+              updated.textContent = (checkedStr ? "Checked " + checkedStr : "Checked just now") + " · refreshes every 20 minutes";
+              updated.hidden = false;
+            } else {
+              var typical = typicalBusy(card, now);
+              statusEl.textContent = typical.text;
+              box.setAttribute("data-level", String(typical.level));
+              segs.forEach(function (seg, i) { seg.classList.toggle("on", i < typical.level); });
+              if (badge) badge.hidden = true;
+              if (note && note.childNodes[0]) note.childNodes[0].textContent = "Usually busy — the typical level for this hour, refreshed every 20 minutes. ";
+              updated.textContent = "Updated " + timeStr + " · refreshes every 20 minutes";
+              updated.hidden = false;
+            }
+          });
+        }
+
+        function refreshBusy() {
+          renderBusy();
+          if (typeof fetch !== "function") return;
+          fetch(BUSY_URL + "?t=" + Date.now(), { cache: "no-store" })
+            .then(function (res) {
+              if (!res.ok) throw new Error("busy.json unavailable");
+              return res.json();
+            })
+            .then(function (json) {
+              if (json && typeof json === "object") { busyData = json; renderBusy(); }
+            })
+            .catch(function () { /* No live file yet — the typical level stays on the cards. */ });
+        }
+        refreshBusy();
+        setInterval(refreshBusy, 20 * 60 * 1000);
+
+        /* ---------- Walkthrough ---------- */
+        var SCENE_MS = 5200;
+        var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+        var TOURS = {
+          joes: {
+            name: "Joe's Beerhouse",
+            type: "video",
+            videoSrc: "clip-01.mp4",
+            posterSrc: "photo-10.jpg",
+            src: "photo-02.jpg",
+            alt: "Joe's Beerhouse in Windhoek",
+            scenes: [
+              { label: "The entrance", view: "Arriving at Joe's", detail: "Palm trees, wooden barrels and yellow umbrellas at 160 Nelson Mandela Avenue — Windhoek's best-known welcome.", from: "scale(1.02) translate(0%, 0%)", to: "scale(1.18) translate(-2%, -1%)" },
+              { label: "Under the palms", view: "Into the beerhouse garden", detail: "Shaded tables spread out under the palms, made for long lunches and slow evenings.", from: "scale(1.22) translate(3%, 1%)", to: "scale(1.08) translate(0%, 0%)" },
+              { label: "The terrace", view: "Settling in for dinner", detail: "Game meat and Namibian favourites, served where the garden meets the terrace. Reservations are essential for dinner.", from: "scale(1.05) translate(-3%, 2%)", to: "scale(1.24) translate(1%, -2%)" }
+            ]
+          },
+          alta: {
+            name: "Alta Restaurant",
+            type: "video",
+            videoSrc: "clip-02.mp4",
+            posterSrc: "photo-11.jpg",
+            src: "photo-03.jpg",
+            alt: "The wine cellar dining room at Alta Restaurant",
+            scenes: [
+              { label: "The wine cellar", view: "Down in the cellar", detail: "Alta's dining room sits among the bottles at 3 Garten Street, in the middle of town.", from: "scale(1.02) translate(0%, 0%)", to: "scale(1.18) translate(-2%, -1%)" },
+              { label: "The dining room", view: "Tables among the bottles", detail: "Portuguese and Brazilian cooking, sushi and generous buffets in a room built around wine.", from: "scale(1.24) translate(2%, 1%)", to: "scale(1.1) translate(0%, 0%)" },
+              { label: "Rodizio corner", view: "Where the rodizio lands", detail: "Meats carved at your table, tableside — pick a corner and settle in for the full rodizio run.", from: "scale(1.06) translate(3%, 2%)", to: "scale(1.26) translate(-1%, -2%)" }
+            ]
+          },
+          birdcage: {
+            name: "Birdcage Restaurant at Droombos",
+            type: "video",
+            videoSrc: "clip-03.mp4",
+            posterSrc: "photo-12.jpg",
+            src: "photo-04.jpg",
+            alt: "Inside the Birdcage Restaurant at Droombos",
+            scenes: [
+              { label: "The entrance", view: "Stepping into the Birdcage", detail: "Glass walls and wooden tables on the Droombos estate, Farm Klein Windhoek — the garden is never out of sight.", from: "scale(1.02) translate(0%, 0%)", to: "scale(1.18) translate(-2%, -1%)" },
+              { label: "The dining room", view: "Lunch in the green", detail: "Farm-to-table cooking for breakfast, lunch and dinner, surrounded by the estate's gardens.", from: "scale(1.22) translate(-3%, 1%)", to: "scale(1.08) translate(0%, 0%)" },
+              { label: "The garden view", view: "Looking out to Droombos", detail: "Every table faces the green. Ask for a spot by the glass when you book.", from: "scale(1.05) translate(3%, 2%)", to: "scale(1.25) translate(-1%, -2%)" }
+            ]
+          },
+          roof: {
+            name: "Roof of Africa Restaurant",
+            type: "video",
+            videoSrc: "clip-04.mp4",
+            posterSrc: "photo-13.jpg",
+            src: "photo-01.webp",
+            alt: "Inside the Roof of Africa Restaurant",
+            scenes: [
+              { label: "The entrance", view: "Under the great roof", detail: "One of the biggest timber roofs in the country, at the Roof of Africa hotel, 124–126 Nelson Mandela Avenue.", from: "scale(1.02) translate(0%, 0%)", to: "scale(1.16) translate(-2%, -2%)" },
+              { label: "The dining room", view: "Dinner beneath the beams", detail: "High timber overhead and room to breathe — a hotel dining room that still feels like Windhoek.", from: "scale(1.24) translate(2%, -1%)", to: "scale(1.1) translate(0%, 0%)" },
+              { label: "Your table", view: "Finding your table", detail: "Pick your spot under the roof and let the evening run long.", from: "scale(1.06) translate(-3%, 2%)", to: "scale(1.24) translate(1%, -1%)" }
+            ]
+          },
+          leos: {
+            name: "Leo's at the Castle",
+            type: "video",
+            videoSrc: "clip-05.mp4",
+            posterSrc: "photo-14.jpg",
+            src: "photo-05.jpg",
+            alt: "The dining room at Leo's at the Castle, Heinitzburg",
+            scenes: [
+              { label: "The entrance", view: "Arriving at the Castle", detail: "Leo's sits inside the Heinitzburg castle at 22 Heinitzburg Street, above the whole of Windhoek.", from: "scale(1.02) translate(0%, 0%)", to: "scale(1.18) translate(-2%, -1%)" },
+              { label: "The dining room", view: "White cloths and chandeliers", detail: "Gourmet dining in the castle's dining room — the city's special-occasion table.", from: "scale(1.23) translate(3%, 1%)", to: "scale(1.09) translate(0%, 0%)" },
+              { label: "The terrace view", view: "Evenings above Windhoek", detail: "Ask for a window or terrace table when you book, and watch the city light up below.", from: "scale(1.05) translate(-3%, 2%)", to: "scale(1.25) translate(1%, -2%)" }
+            ]
+          },
+          earthsalt: {
+            name: "Earth & Salt",
+            type: "video",
+            videoSrc: "clip-06.mp4",
+            posterSrc: "photo-06.jpg",
+            src: "photo-06.jpg",
+            alt: "The dining room at Earth & Salt in Windhoek",
+            scenes: [
+              { label: "The dining room", view: "Into Earth & Salt", detail: "Banquette seating and framed prints at the Gracious Whisp Boutique Hotel, 164 Sam Nujoma Drive.", from: "scale(1.02) translate(0%, 0%)", to: "scale(1.18) translate(-2%, -1%)" }
+            ]
+          },
+          xwama: {
+            name: "Xwama Traditional Restaurant",
+            type: "video",
+            videoSrc: "clip-07.mp4",
+            posterSrc: "photo-07.jpg",
+            src: "photo-07.jpg",
+            alt: "Inside Xwama Traditional Restaurant in Katutura",
+            scenes: [
+              { label: "The hall", view: "Into the thatched hall", detail: "A big thatched roof, carved wooden chairs and traditional cooking at Independence Avenue and Omongo Street, Katutura.", from: "scale(1.02) translate(0%, 0%)", to: "scale(1.18) translate(-2%, -1%)" }
+            ]
+          },
+          stellenbosch: {
+            name: "The Stellenbosch Wine Bar and Bistro",
+            type: "video",
+            videoSrc: "clip-08.mp4",
+            posterSrc: "photo-08.jpg",
+            src: "photo-08.jpg",
+            alt: "The dining room at The Stellenbosch Wine Bar and Bistro",
+            scenes: [
+              { label: "The cellar room", view: "Tables among the bottles", detail: "White cloths and a wall of wine at Bougain Villas, 78 Sam Nujoma Drive.", from: "scale(1.02) translate(0%, 0%)", to: "scale(1.18) translate(-2%, -1%)" }
+            ]
+          },
+          olivias: {
+            name: "Olivia's Kitchen",
+            type: "video",
+            videoSrc: "clip-09.mp4",
+            posterSrc: "photo-09.jpg",
+            src: "photo-09.jpg",
+            alt: "The dining room at Olivia's Kitchen in Klein Windhoek",
+            scenes: [
+              { label: "The dining room", view: "Into Olivia's Kitchen", detail: "Wooden tables, patterned tiles and hanging plants at the Am Weinberg Estate, 13 Jan Jonker Street.", from: "scale(1.02) translate(0%, 0%)", to: "scale(1.18) translate(-2%, -1%)" }
+            ]
+          }
+        };
+
+        var overlay = document.getElementById("tourOverlay");
+        var titleEl = document.getElementById("tourTitle");
+        var imgA = document.getElementById("tourImgA");
+        var imgB = document.getElementById("tourImgB");
+        var stepLabel = document.getElementById("tourStepLabel");
+        var viewEl = document.getElementById("tourView");
+        var detailEl = document.getElementById("tourDetail");
+        var dotsEl = document.getElementById("tourDots");
+        var videoEl = document.getElementById("tourVideo");
+        var tapEl = document.getElementById("tourTapPlay");
+        var tapStatus = document.getElementById("tourTapStatus");
+        var captionEl = document.getElementById("tourCaption");
+        var playBtn = document.getElementById("tourPlayPause");
+        var closeBtn = document.getElementById("tourClose");
+        var prevBtn = document.getElementById("tourPrev");
+        var nextBtn = document.getElementById("tourNext");
+
+        var tour = null, sceneIdx = 0, playing = false, timer = null, raf = null, sceneStart = 0, activeImg = imgA, idleImg = imgB, lastTrigger = null;
+
+        function isVideoTour() { return !!(tour && tour.type === "video" && tour.videoSrc); }
+        function buildDots() {
+          dotsEl.innerHTML = "";
+          if (isVideoTour()) { dotsEl.classList.add("hidden"); return; }
+          dotsEl.classList.remove("hidden");
+          tour.scenes.forEach(function (_, i) {
+            var b = document.createElement("button");
+            b.type = "button";
+            b.className = "tour-dot";
+            b.setAttribute("aria-label", "Go to view " + (i + 1));
+            b.innerHTML = '<span class="fill"></span>';
+            b.addEventListener("click", function () { goTo(i, true); });
+            dotsEl.appendChild(b);
+          });
+        }
+        function updateDots(progress) {
+          var dots = dotsEl.children;
+          for (var i = 0; i < dots.length; i++) {
+            var fill = dots[i].querySelector(".fill");
+            dots[i].classList.toggle("done", i < sceneIdx);
+            if (i === sceneIdx) fill.style.width = (progress * 100).toFixed(1) + "%";
+            else if (i < sceneIdx) fill.style.width = "100%";
+            else fill.style.width = "0%";
+          }
+        }
+        function stopTimers() {
+          if (timer) { clearTimeout(timer); timer = null; }
+          if (raf) { cancelAnimationFrame(raf); raf = null; }
+        }
+        function scheduleNext() {
+          stopTimers();
+          if (!playing || !tour) return;
+          sceneStart = performance.now();
+          function tick(now) {
+            if (!playing) return;
+            var p = Math.min(1, (now - sceneStart) / SCENE_MS);
+            updateDots(p);
+            if (p >= 1) { nextScene(); return; }
+            raf = requestAnimationFrame(tick);
+          }
+          raf = requestAnimationFrame(tick);
+        }
+        function showScene(idx) {
+          var scene = tour.scenes[idx];
+          // Crossfade: prepare idle image with the new scene's framing.
+          idleImg.src = tour.src;
+          idleImg.alt = tour.alt + " — " + scene.label;
+          idleImg.style.transition = "none";
+          idleImg.style.transform = reduceMotion ? "scale(1.02)" : scene.from;
+          idleImg.style.opacity = "0";
+          // Force reflow so the start transform is committed before animating.
+          void idleImg.offsetWidth;
+          idleImg.style.transition = "opacity 900ms ease" + (reduceMotion ? "" : ", transform " + SCENE_MS + "ms linear");
+          idleImg.style.transform = reduceMotion ? "scale(1.02)" : scene.to;
+          idleImg.style.opacity = "1";
+          activeImg.style.transition = "opacity 900ms ease";
+          activeImg.style.opacity = "0";
+          var swap = idleImg; idleImg = activeImg; activeImg = swap;
+          activeImg.classList.add("active"); idleImg.classList.remove("active");
+
+          titleEl.childNodes[0].textContent = tour.name;
+          stepLabel.textContent = scene.label + " · View " + (idx + 1) + " of " + tour.scenes.length;
+          viewEl.textContent = scene.view;
+          detailEl.textContent = scene.detail;
+          updateDots(0);
+        }
+        function goTo(idx, keepPlaying) {
+          if (!tour || isVideoTour()) return;
+          sceneIdx = (idx + tour.scenes.length) % tour.scenes.length;
+          showScene(sceneIdx);
+          if (playing && keepPlaying) scheduleNext();
+          else if (playing) scheduleNext();
+        }
+        function nextScene() { goTo(sceneIdx + 1, true); }
+        function showTapPlay(statusText) {
+          if (tapStatus && statusText) tapStatus.textContent = statusText;
+          if (tapEl) tapEl.classList.add("show");
+        }
+        function hideTapPlay() { if (tapEl) tapEl.classList.remove("show"); }
+        function syncVideoUi() {
+          playBtn.textContent = playing ? "Pause" : "Play";
+          playBtn.setAttribute("aria-pressed", playing ? "true" : "false");
+          if (playing) hideTapPlay();
+        }
+        function attemptPlay() {
+          // Muted + playsinline is what lets the video actually start inside
+          // in-app browsers and iframes, which block unmuted playback.
+          videoEl.muted = true;
+          videoEl.defaultMuted = true;
+          var pr;
+          try { pr = videoEl.play(); } catch (e) { pr = null; playing = false; syncVideoUi(); showTapPlay("Tap play to start the walkthrough."); return; }
+          if (pr && pr.catch) {
+            pr.catch(function () {
+              // Play was blocked or interrupted: don't fail silently — leave a
+              // big tap-to-play button on screen so the visitor can start it.
+              playing = false;
+              syncVideoUi();
+              showTapPlay("Tap play to start the walkthrough.");
+            });
+          }
+        }
+        function setPlaying(on) {
+          if (isVideoTour()) {
+            if (on) { attemptPlay(); }
+            else { playing = false; videoEl.pause(); syncVideoUi(); if (tour) showTapPlay("Tap play to keep watching."); }
+            return;
+          }
+          playing = on && !reduceMotion ? true : on;
+          playBtn.textContent = playing ? "Pause" : "Play";
+          playBtn.setAttribute("aria-pressed", playing ? "true" : "false");
+          if (playing) scheduleNext(); else stopTimers();
+        }
+        function openTour(key, trigger) {
+          tour = TOURS[key];
+          if (!tour) return;
+          lastTrigger = trigger || null;
+          sceneIdx = 0;
+          buildDots();
+          overlay.classList.add("open");
+          overlay.setAttribute("aria-hidden", "false");
+          document.body.classList.add("tour-locked");
+          titleEl.childNodes[0].textContent = tour.name;
+          if (isVideoTour()) {
+            imgA.classList.remove("active"); imgB.classList.remove("active");
+            imgA.style.opacity = "0"; imgB.style.opacity = "0";
+            captionEl.classList.add("hidden");
+            prevBtn.style.display = "none";
+            nextBtn.style.display = "none";
+            videoEl.classList.add("active");
+            videoEl.muted = true;
+            videoEl.defaultMuted = true;
+            if (tour.posterSrc) videoEl.poster = tour.posterSrc;
+            videoEl.setAttribute("aria-label", "Video walkthrough of " + tour.name);
+            showTapPlay("Loading the walkthrough…");
+            if (videoEl.getAttribute("src") !== tour.videoSrc) {
+              videoEl.src = tour.videoSrc;
+              videoEl.load();
+            } else if (videoEl.readyState > 0) {
+              try { videoEl.currentTime = 0; } catch (e) {}
+            }
+            setPlaying(true);
+          } else {
+            hideTapPlay();
+            captionEl.classList.remove("hidden");
+            prevBtn.style.display = "";
+            nextBtn.style.display = "";
+            videoEl.classList.remove("active");
+            videoEl.pause();
+            showScene(0);
+            setPlaying(!reduceMotion);
+            if (reduceMotion) { playBtn.textContent = "Play"; playBtn.setAttribute("aria-pressed", "false"); playing = false; }
+          }
+          closeBtn.focus();
+        }
+        function closeTour() {
+          if (videoEl) { videoEl.pause(); }
+          setPlaying(false);
+          stopTimers();
+          hideTapPlay();
+          if (videoEl) { videoEl.classList.remove("active"); }
+          tour = null;
+          overlay.classList.remove("open");
+          overlay.setAttribute("aria-hidden", "true");
+          document.body.classList.remove("tour-locked");
+          if (lastTrigger) lastTrigger.focus();
+        }
+
+        document.querySelectorAll("[data-tour]").forEach(function (btn) {
+          btn.addEventListener("click", function () { openTour(btn.getAttribute("data-tour"), btn); });
+        });
+        if (videoEl) {
+          videoEl.addEventListener("play", function () { if (isVideoTour()) { playing = true; syncVideoUi(); } });
+          videoEl.addEventListener("playing", function () { if (isVideoTour()) { playing = true; syncVideoUi(); hideTapPlay(); } });
+          videoEl.addEventListener("canplay", function () { if (isVideoTour() && playing) hideTapPlay(); });
+          videoEl.addEventListener("pause", function () { if (isVideoTour()) { playing = false; syncVideoUi(); if (tour) showTapPlay("Tap play to keep watching."); } });
+          videoEl.addEventListener("waiting", function () { if (isVideoTour()) showTapPlay("Loading the walkthrough…"); });
+          videoEl.addEventListener("stalled", function () { if (isVideoTour() && !playing) showTapPlay("Still loading — tap play to try again."); });
+          videoEl.addEventListener("error", function () { if (isVideoTour()) { playing = false; syncVideoUi(); showTapPlay("The walkthrough could not load — tap play to try again."); } }, true);
+          videoEl.addEventListener("click", function () { if (isVideoTour()) setPlaying(!playing); });
+        }
+        if (tapEl) {
+          tapEl.addEventListener("click", function () { if (isVideoTour()) { hideTapPlay(); attemptPlay(); } });
+        }
+        playBtn.addEventListener("click", function () { setPlaying(!playing); });
+        closeBtn.addEventListener("click", closeTour);
+        prevBtn.addEventListener("click", function () { goTo(sceneIdx - 1, true); });
+        nextBtn.addEventListener("click", function () { goTo(sceneIdx + 1, true); });
+        overlay.addEventListener("click", function (ev) { if (ev.target === overlay) closeTour(); });
+        document.addEventListener("keydown", function (ev) {
+          if (!overlay.classList.contains("open")) return;
+          if (ev.key === "Escape") closeTour();
+          else if (ev.key === "ArrowRight") goTo(sceneIdx + 1, true);
+          else if (ev.key === "ArrowLeft") goTo(sceneIdx - 1, true);
+          else if (ev.key === " ") { ev.preventDefault(); setPlaying(!playing); }
+        });
+      })();
+    </script>
+  </body>
+</html>
