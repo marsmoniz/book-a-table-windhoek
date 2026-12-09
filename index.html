@@ -258,34 +258,6 @@
       .for-restaurants a:hover { text-decoration: underline; }
 
 
-      /* ---------- Busy status ---------- */
-      .busy { margin-top: 14px; padding: 13px 15px; border: 1px solid var(--line); border-radius: 12px; background: var(--paper); }
-      .busy-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
-      .busy-title { font-size: 12.5px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-soft); }
-      .busy-status { font-size: 14.5px; font-weight: 700; }
-      .busy-meter { display: flex; gap: 4px; margin-top: 9px; }
-      .busy-meter span { flex: 1; height: 6px; border-radius: 999px; background: var(--line); }
-      .busy-meter span.on { background: var(--accent); }
-      .busy-note { margin: 8px 0 0; font-size: 13.5px; color: var(--ink-soft); }
-      .busy-note a { color: var(--accent); font-weight: 600; text-decoration: none; }
-      .busy-note a:hover { text-decoration: underline; }
-      .busy-updated { margin: 5px 0 0; font-size: 12.5px; color: var(--ink-soft); }
-      .busy-right { display: inline-flex; align-items: center; gap: 8px; }
-      .live-badge {
-        display: inline-flex; align-items: center; gap: 6px;
-        background: #c0271b; color: #fff;
-        font-size: 11px; font-weight: 800; letter-spacing: 0.14em;
-        padding: 3px 9px; border-radius: 999px;
-      }
-      .live-badge[hidden] { display: none; }
-      .live-badge::before {
-        content: ""; width: 6px; height: 6px; border-radius: 50%;
-        background: #fff; flex: 0 0 6px;
-        animation: livePulse 1.6s ease-in-out infinite;
-      }
-      @keyframes livePulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
-      @media (prefers-reduced-motion: reduce) { .live-badge::before { animation: none; } }
-
       /* ---------- Request a table button (on card) ---------- */
       .btn-request {
         width: 100%; margin-top: 12px;
@@ -517,15 +489,6 @@
               <p>Open daily 11:00–23:00</p>
               <span class="open-badge" hidden></span>
             </div>
-                        <div class="busy" data-busy>
-              <div class="busy-head">
-                <span class="busy-title">Busy right now</span>
-                <span class="busy-status">Checking…</span>
-              </div>
-              <div class="busy-meter" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
-              <p class="busy-note">Typical level for this hour, refreshed every 20 minutes. <a href="https://www.google.com/maps/search/?api=1&query=Joe%27s%20Beerhouse%2C%20160%20Nelson%20Mandela%20Avenue%2C%20Windhoek" target="_blank" rel="noopener">See the live reading on Google Maps</a></p>
-              <p class="busy-updated" hidden></p>
-            </div>
             <button type="button" class="btn btn-tour" data-tour="joes" aria-haspopup="dialog">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
               Take the walkthrough
@@ -551,15 +514,6 @@
             <div class="hours" data-hours='{"all":[[540,1410]]}'>
               <p>Open daily 09:00–23:30</p>
               <span class="open-badge" hidden></span>
-            </div>
-                        <div class="busy" data-busy>
-              <div class="busy-head">
-                <span class="busy-title">Busy right now</span>
-                <span class="busy-status">Checking…</span>
-              </div>
-              <div class="busy-meter" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
-              <p class="busy-note">Typical level for this hour, refreshed every 20 minutes. <a href="https://www.google.com/maps/search/?api=1&query=Alta%20Restaurant%2C%203%20Garten%20Street%2C%20Windhoek" target="_blank" rel="noopener">See the live reading on Google Maps</a></p>
-              <p class="busy-updated" hidden></p>
             </div>
             <button type="button" class="btn btn-tour" data-tour="alta" aria-haspopup="dialog">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
@@ -588,15 +542,6 @@
               <p class="festive-note">Closed 22 Dec 2026 – 7 Jan 2027 for the festive season.</p>
               <span class="open-badge" hidden></span>
             </div>
-                        <div class="busy" data-busy>
-              <div class="busy-head">
-                <span class="busy-title">Busy right now</span>
-                <span class="busy-status">Checking…</span>
-              </div>
-              <div class="busy-meter" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
-              <p class="busy-note">Typical level for this hour, refreshed every 20 minutes. <a href="https://www.google.com/maps/search/?api=1&query=Birdcage%20Restaurant%20at%20Droombos%2C%20Windhoek" target="_blank" rel="noopener">See the live reading on Google Maps</a></p>
-              <p class="busy-updated" hidden></p>
-            </div>
             <button type="button" class="btn btn-tour" data-tour="birdcage" aria-haspopup="dialog">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
               Take the walkthrough
@@ -622,15 +567,6 @@
             <div class="hours" data-hours='{"all":[[600,1320]]}'>
               <p>Open daily 10:00–22:00</p>
               <span class="open-badge" hidden></span>
-            </div>
-                        <div class="busy" data-busy>
-              <div class="busy-head">
-                <span class="busy-title">Busy right now</span>
-                <span class="busy-status">Checking…</span>
-              </div>
-              <div class="busy-meter" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
-              <p class="busy-note">Typical level for this hour, refreshed every 20 minutes. <a href="https://www.google.com/maps/search/?api=1&query=Roof%20of%20Africa%20Restaurant%2C%20124%20Nelson%20Mandela%20Avenue%2C%20Windhoek" target="_blank" rel="noopener">See the live reading on Google Maps</a></p>
-              <p class="busy-updated" hidden></p>
             </div>
             <button type="button" class="btn btn-tour" data-tour="roof" aria-haspopup="dialog">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
@@ -658,15 +594,6 @@
               <p>Garden Terrace lunch from noon</p>
               <span class="open-badge" hidden></span>
             </div>
-                        <div class="busy" data-busy>
-              <div class="busy-head">
-                <span class="busy-title">Busy right now</span>
-                <span class="busy-status">Checking…</span>
-              </div>
-              <div class="busy-meter" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
-              <p class="busy-note">Typical level for this hour, refreshed every 20 minutes. <a href="https://www.google.com/maps/search/?api=1&query=Leo%27s%20at%20the%20Castle%2C%2022%20Heinitzburg%20Street%2C%20Windhoek" target="_blank" rel="noopener">See the live reading on Google Maps</a></p>
-              <p class="busy-updated" hidden></p>
-            </div>
             <button type="button" class="btn btn-tour" data-tour="leos" aria-haspopup="dialog">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
               Take the walkthrough
@@ -689,15 +616,6 @@
               <p>Breakfast 07:00–10:00 · Lunch 12:00–14:00 · Dinner 18:00–22:00</p>
               <p>Ember Bar 11:00–22:00</p>
               <span class="open-badge" hidden></span>
-            </div>
-                        <div class="busy" data-busy>
-              <div class="busy-head">
-                <span class="busy-title">Busy right now</span>
-                <span class="busy-status">Checking…</span>
-              </div>
-              <div class="busy-meter" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
-              <p class="busy-note">Typical level for this hour, refreshed every 20 minutes. <a href="https://www.google.com/maps/search/?api=1&query=Earth%20%26%20Salt%2C%20164%20Sam%20Nujoma%20Drive%2C%20Windhoek" target="_blank" rel="noopener">See the live reading on Google Maps</a></p>
-              <p class="busy-updated" hidden></p>
             </div>
             <button type="button" class="btn btn-tour" data-tour="earthsalt" aria-haspopup="dialog">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
@@ -722,15 +640,6 @@
               <p>Friday–Sunday 08:30–21:30</p>
               <span class="open-badge" hidden></span>
             </div>
-                        <div class="busy" data-busy>
-              <div class="busy-head">
-                <span class="busy-title">Busy right now</span>
-                <span class="busy-status">Checking…</span>
-              </div>
-              <div class="busy-meter" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
-              <p class="busy-note">Typical level for this hour, refreshed every 20 minutes. <a href="https://www.google.com/maps/search/?api=1&query=Xwama%20Traditional%20Restaurant%2C%20Independence%20Avenue%2C%20Katutura%2C%20Windhoek" target="_blank" rel="noopener">See the live reading on Google Maps</a></p>
-              <p class="busy-updated" hidden></p>
-            </div>
             <button type="button" class="btn btn-tour" data-tour="xwama" aria-haspopup="dialog">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
               Take the walkthrough
@@ -754,15 +663,6 @@
               <p>Thursday 12:00–15:00 and 18:00–22:00</p>
               <span class="open-badge" hidden></span>
             </div>
-                        <div class="busy" data-busy>
-              <div class="busy-head">
-                <span class="busy-title">Busy right now</span>
-                <span class="busy-status">Checking…</span>
-              </div>
-              <div class="busy-meter" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
-              <p class="busy-note">Typical level for this hour, refreshed every 20 minutes. <a href="https://www.google.com/maps/search/?api=1&query=The%20Stellenbosch%20Wine%20Bar%20and%20Bistro%2C%2078%20Sam%20Nujoma%20Drive%2C%20Windhoek" target="_blank" rel="noopener">See the live reading on Google Maps</a></p>
-              <p class="busy-updated" hidden></p>
-            </div>
             <button type="button" class="btn btn-tour" data-tour="stellenbosch" aria-haspopup="dialog">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
               Take the walkthrough
@@ -785,15 +685,6 @@
               <p>Monday–Saturday 07:00–22:00</p>
               <p>Sunday 07:00–15:00</p>
               <span class="open-badge" hidden></span>
-            </div>
-                        <div class="busy" data-busy>
-              <div class="busy-head">
-                <span class="busy-title">Busy right now</span>
-                <span class="busy-status">Checking…</span>
-              </div>
-              <div class="busy-meter" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
-              <p class="busy-note">Typical level for this hour, refreshed every 20 minutes. <a href="https://www.google.com/maps/search/?api=1&query=Olivia%27s%20Kitchen%2C%2013%20Jan%20Jonker%20Street%2C%20Klein%20Windhoek" target="_blank" rel="noopener">See the live reading on Google Maps</a></p>
-              <p class="busy-updated" hidden></p>
             </div>
             <button type="button" class="btn btn-tour" data-tour="olivias" aria-haspopup="dialog">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
@@ -1032,135 +923,6 @@
         }
         refreshOpenStates();
         setInterval(refreshOpenStates, 60000);
-
-        /* ---------- Busy status: live readings from busy.json, typical level as the fallback ---------- */
-        var BUSY_URL = "https://marsmoniz.github.io/book-a-table-windhoek/busy.json";
-        var BUSY_STALE_MS = 40 * 60 * 1000;
-        var busyData = null;
-
-        // The typical level for this hour — exactly what the cards showed before
-        // live data was wired in. Used whenever no fresh live reading exists.
-        function typicalBusy(card, now) {
-          var hoursEl = card.querySelector(".hours[data-hours]");
-          var open = false;
-          if (hoursEl) {
-            var closedFrom = hoursEl.getAttribute("data-closed-from");
-            var closedTo = hoursEl.getAttribute("data-closed-to");
-            var seasonClosed = closedFrom && closedTo && now.date >= closedFrom && now.date <= closedTo;
-            if (!seasonClosed) {
-              var spec = null;
-              try { spec = JSON.parse(hoursEl.getAttribute("data-hours")); } catch (e) { spec = null; }
-              if (spec) {
-                var ranges = spec.all || (spec.byDay && spec.byDay[String(now.day)]) || [];
-                for (var i = 0; i < ranges.length; i++) {
-                  if (now.minutes >= ranges[i][0] && now.minutes < ranges[i][1]) { open = true; break; }
-                }
-              }
-            }
-          }
-          var level = 0, text = "Closed now";
-          if (open) {
-            var m = now.minutes;
-            var weekend = (now.day === 5 || now.day === 6);
-            if ((m >= 720 && m < 840) || (m >= 1080 && m < 1260)) {
-              level = weekend ? 5 : 4;
-              text = weekend ? "Very busy" : "Busy";
-            } else if ((m >= 660 && m < 720) || (m >= 840 && m < 900) ||
-                       (m >= 1020 && m < 1080) || (m >= 1260 && m < 1320)) {
-              level = 3; text = "Moderate";
-            } else {
-              level = 2; text = "Fairly quiet";
-            }
-          }
-          return { level: level, text: text };
-        }
-
-        function liveBadgeFor(box) {
-          var badge = box.querySelector(".live-badge");
-          if (badge) return badge;
-          var head = box.querySelector(".busy-head");
-          var statusEl = box.querySelector(".busy-status");
-          if (!head || !statusEl) return null;
-          var wrap = document.createElement("span");
-          wrap.className = "busy-right";
-          badge = document.createElement("span");
-          badge.className = "live-badge";
-          badge.textContent = "LIVE";
-          badge.hidden = true;
-          head.insertBefore(wrap, statusEl);
-          wrap.appendChild(badge);
-          wrap.appendChild(statusEl);
-          return badge;
-        }
-
-        function renderBusy() {
-          var now = windhoekNow();
-          var timeStr = new Intl.DateTimeFormat("en-GB", {
-            timeZone: "Africa/Windhoek", hour: "numeric", minute: "2-digit"
-          }).format(new Date());
-          // Live readings only count while the file is fresh (under 40 minutes old).
-          var fresh = false, checkedStr = null;
-          if (busyData && busyData.updated_at) {
-            var stamp = Date.parse(busyData.updated_at);
-            if (!isNaN(stamp) && Date.now() - stamp <= BUSY_STALE_MS) {
-              fresh = true;
-              var hm = /T(\d{2}):(\d{2})/.exec(String(busyData.updated_at));
-              if (hm) checkedStr = hm[1] + ":" + hm[2];
-            }
-          }
-          document.querySelectorAll("[data-busy]").forEach(function (box) {
-            var card = box.closest(".card");
-            if (!card) return;
-            var statusEl = box.querySelector(".busy-status");
-            var segs = box.querySelectorAll(".busy-meter span");
-            var updated = box.querySelector(".busy-updated");
-            var note = box.querySelector(".busy-note");
-            var badge = liveBadgeFor(box);
-            var nameEl = card.querySelector("h3");
-            var entry = null;
-            if (fresh && nameEl && busyData.restaurants) {
-              entry = busyData.restaurants[nameEl.textContent.trim()] || null;
-            }
-            var isLive = !!(entry && entry.live_available === true && typeof entry.live === "number");
-            if (isLive) {
-              var pct = Math.max(0, Math.min(100, Math.round(entry.live)));
-              var label = (typeof entry.label === "string" && entry.label) ? entry.label : null;
-              statusEl.textContent = label ? label + " · " + pct + "%" : pct + "% busy";
-              var lvl = Math.min(5, Math.max(pct > 0 ? 1 : 0, Math.round(pct / 20)));
-              box.setAttribute("data-level", String(lvl));
-              segs.forEach(function (seg, i) { seg.classList.toggle("on", i < lvl); });
-              if (badge) badge.hidden = false;
-              if (note && note.childNodes[0]) note.childNodes[0].textContent = "Live from Google Maps. ";
-              updated.textContent = (checkedStr ? "Checked " + checkedStr : "Checked just now") + " · refreshes every 20 minutes";
-              updated.hidden = false;
-            } else {
-              var typical = typicalBusy(card, now);
-              statusEl.textContent = typical.text;
-              box.setAttribute("data-level", String(typical.level));
-              segs.forEach(function (seg, i) { seg.classList.toggle("on", i < typical.level); });
-              if (badge) badge.hidden = true;
-              if (note && note.childNodes[0]) note.childNodes[0].textContent = "Usually busy — the typical level for this hour, refreshed every 20 minutes. ";
-              updated.textContent = "Updated " + timeStr + " · refreshes every 20 minutes";
-              updated.hidden = false;
-            }
-          });
-        }
-
-        function refreshBusy() {
-          renderBusy();
-          if (typeof fetch !== "function") return;
-          fetch(BUSY_URL + "?t=" + Date.now(), { cache: "no-store" })
-            .then(function (res) {
-              if (!res.ok) throw new Error("busy.json unavailable");
-              return res.json();
-            })
-            .then(function (json) {
-              if (json && typeof json === "object") { busyData = json; renderBusy(); }
-            })
-            .catch(function () { /* No live file yet — the typical level stays on the cards. */ });
-        }
-        refreshBusy();
-        setInterval(refreshBusy, 20 * 60 * 1000);
 
         /* ---------- Walkthrough ---------- */
         var SCENE_MS = 5200;
